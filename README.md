@@ -26,3 +26,6 @@ You can check the installation within your current enviroment with:
 ```
 pip list
 ```
+
+# Dataset
+The data used in this project comes from [Aquascape Plants Computer Vision](https://universe.roboflow.com/ayeaye/aquascape_plants/browse?queryText=&pageSize=100&startingIndex=0&browseQuery=true) dataset.
