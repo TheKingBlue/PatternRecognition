@@ -28,4 +28,4 @@ pip list
 ```
 
 # Dataset
-The data used in this project comes from [Aquascape Plants Computer Vision](https://universe.roboflow.com/ayeaye/aquascape_plants/browse?queryText=&pageSize=100&startingIndex=0&browseQuery=true) dataset.
+The data used in this project comes from [Plants Dataset](https://www.kaggle.com/datasets/muhammadjawad1998/plants-dataset99-classes?resource=download) available on Kaggle. I comes pre-divided into training(80%), test(10%) and valid data(10%).
