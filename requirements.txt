@@ -1,5 +1,5 @@
-torch==2.15.0 # PyTorch
+torch==2.11.0+cu128 # PyTorch with cuda (GPU support)
 pandas==3.1.1 # Pandas
 matplotlib==3.11.2 # Matplotlib
 numpy==2.5.5 # Numpy - should be included in pandas already
-torchvision==0.29.2 # Torchvision
+torchvision==0.26.0+cu128 # Torchvision with cuda
