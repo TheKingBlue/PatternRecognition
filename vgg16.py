@@ -273,7 +273,7 @@ def main():
     print(f'Using: {device}')
 
     train_loader, valid_loader, _ = data_loader(df, BATCH_SIZE, class_to_idx, transform)
-    trainVGG16(device, num_classes, train_loader, valid_loader)
+    trainVGG16(device, num_classes, train_loader, valid_loader, species)
     
 
 if __name__ == '__main__':
