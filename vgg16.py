@@ -3,6 +3,7 @@ import os
 import pandas as pd
 import torch
 from PIL import Image
+from tochvision.utils import save_image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
@@ -177,7 +178,7 @@ def setup_df():
     df = remove_0train(pd.DataFrame(data))
     return df
 
-def trainVGG16(device, num_classes, train_loader, valid_loader):
+def trainVGG16(device, num_classes, train_loader, valid_loader, class_names):
     total_steps = len(train_loader)
 
     weight_decay = 0.005
@@ -186,8 +187,10 @@ def trainVGG16(device, num_classes, train_loader, valid_loader):
 
     # Loss and optimizer
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.SGD(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay, momentum=momentum)  
-    
+    optimizer = torch.optim.SGD(model.parameters(), lr=LEARNING_RATE, weight_decay=weight_decay, momentum=momentum)
+
+    output_folder = "misclassified"
+    os.makedirs(output_folder, exist_ok=True)
 
     for epoch in range(NUM_EPOCHS):
         model.train()
@@ -210,6 +213,8 @@ def trainVGG16(device, num_classes, train_loader, valid_loader):
         # Validation
         model.eval()
 
+        misclassified = []
+
         with torch.no_grad():
             correct = 0
             total = 0
@@ -223,6 +228,27 @@ def trainVGG16(device, num_classes, train_loader, valid_loader):
 
                 total += labels.size(0)
                 correct += (predicted == labels).sum().item()
+
+                # Save misclassified images in final epoch
+                if epoch == NUM_EPOCHS - 1:
+
+                    wrong_indices = (predicted != labels).nonzero(as_tuple=True)[0]
+
+                    for idx in wrong_indices:
+
+                        actual_idx = labels[idx].item()
+                        predicted_idx = predicted[idx].item()
+
+                        actual_species = class_names[actual_idx]
+                        predicted_species = class_names[predicted_idx]
+
+                        filename = (f"actual_{actual_species}_predicted_{predicted_species}_{len(misclassified)}.png")
+                        filepath = os.path.join(output_folder, filename)
+
+                        # Save image
+                        save_image(images[idx].cpu(), filepath)
+
+                        misclassified += [filename]
 
                 del images, labels, outputs
 
