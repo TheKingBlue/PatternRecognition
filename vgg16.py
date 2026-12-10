@@ -3,10 +3,10 @@ import os
 import pandas as pd
 import torch
 from PIL import Image
-from tochvision.utils import save_image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
+from torchvision.utils import save_image
 
 NUM_EPOCHS = 10
 BATCH_SIZE = 16
